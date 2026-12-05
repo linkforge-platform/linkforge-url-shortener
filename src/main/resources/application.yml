@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: linkforge-url-shortener
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+
+
+flyway:
+  enabled: true
+
+
+server:
+  port: 8080
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+
+  endpoint:
+    health:
+     show-details: always
+
+logging:
+  level:
+    root: info
+    com.linkforge: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG

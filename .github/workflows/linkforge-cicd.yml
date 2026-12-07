@@ -50,6 +50,11 @@ jobs:
 
       # 4. Build and test application
       - name: Build and test application
+        env:
+          SPRING_PROFILES_ACTIVE: test
+          SPRING_DATASOURCE_URL: ${{ secrets.SPRING_DATASOURCE_URL }}
+          SPRING_DATASOURCE_USERNAME: ${{ secrets.SPRING_DATASOURCE_USERNAME }}
+          SPRING_DATASOURCE_PASSWORD: ${{ secrets.SPRING_DATASOURCE_PASSWORD }}
         run: ./mvnw -B clean verify
 
       # 5. Upload application JAR and Dockerfile

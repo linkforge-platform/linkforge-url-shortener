@@ -50,7 +50,6 @@ jobs:
 
       # 4. Build and test application
       - name: Build and test application
-        if: github.event_name == 'push'
         env:
           SPRING_PROFILES_ACTIVE: test
           SPRING_DATASOURCE_URL: ${{ secrets.SPRING_DATASOURCE_URL }}

@@ -95,10 +95,14 @@ jobs:
         run: |
           LOGIN_SERVER=$(az acr show \
             --name "$ACR_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
+            --subscription "$AZURE_SUBSCRIPTION_ID" \
             --query loginServer \
-            --output tsv)
+            --output
 
           echo "LOGIN_SERVER=$LOGIN_SERVER" >> "$GITHUB_ENV"
+        env:
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
       # 9. Login to Azure Container Registry
       - name: Login to ACR

@@ -26,7 +26,7 @@ jobs:
       id-token: write
 
     env:
-      ACR_NAME: linkforgeacrtest
+      ACR_NAME: acrlinkforgetest
       RESOURCE_GROUP: rg-linkforge-test
       CONTAINER_APP_NAME: linkforge-url-test
       IMAGE_NAME: linkforge-url-service
